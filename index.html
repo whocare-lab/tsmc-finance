@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>台積電｜互動財務桑基圖</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#18334b;font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1500px;margin:auto;padding:18px 3%}nav,header,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}strong{font-size:21px}small,footer{color:#567082}button,select{cursor:pointer;font:inherit;color:inherit;padding:7px 12px;border:1px solid #d8e3ea;background:white;border-radius:7px}button:hover,select:hover{border-color:#148374}button.on{background:#163950;color:white}article,section{margin:14px 0;background:white;padding:20px 2.4%;border-radius:14px;border:1px solid #dfe7ec}h1{font-size:clamp(18px,2vw,27px);margin:3px 0 12px}b{color:#107968}#stats{display:flex;background:#f3f7f9;flex-wrap:wrap;padding:12px;gap:10px}#stats div{flex:1;min-width:125px}#stats strong{display:block;line-height:1.25}.scroll{overflow:auto}svg{width:100%;min-width:890px;display:block}#note{padding:10px 14px;background:#e9f6f2;border-left:4px solid #218a77}footer{margin-top:9px;font-size:13px}#tip{position:fixed;pointer-events:none;background:#102f46;color:white;padding:12px 16px;border-radius:9px;white-space:pre-line;box-shadow:0 5px 18px #1233;z-index:5}path{cursor:pointer;fill-opacity:.37}path:hover,path:focus{fill-opacity:.86;outline:none}table{border-collapse:collapse;white-space:nowrap;width:100%}td,th{padding:8px;text-align:right;border-bottom:1px solid #e8eef2}td:first-child,th:first-child{text-align:left}tr:hover,.active{background:#e9f6f2}tr[data-y]{cursor:pointer}#bars{height:130px;display:flex;gap:5px;min-width:480px;margin:14px 0}#bars button{flex:1;border:0;font-size:12px;padding:0;display:flex;align-items:center;flex-direction:column;justify-content:flex-end}i{width:38%;background:#a8c4d9;border-radius:4px 4px 0 0}button:hover i,.sel i{background:#15816e}summary{cursor:pointer}#dim{max-width:200px}@media print{@page{size:A4 landscape;margin:8mm}body,main,article{background:white;padding:0;margin:0;border:none}nav,header,section,.hide{display:none}svg{min-width:0;max-height:128mm}*{print-color-adjust:exact}article{break-after:page}footer{font-size:11px}}
+</style>
+<main><header><strong>台積電　<small>2330　/　合併財務圖解</small></strong><div><button id="save">下載 SVG</button> <button id="pdf">列印三表</button> <button id="csv">下載數據</button></div></header>
+<nav><div id="tabs"></div><select id="yr" aria-label="期間"></select><select id="dim" aria-label="收入分類"></select><select id="unit" aria-label="金額單位"><option>億元</option><option>仟元</option></select></nav>
+<article id="card"></article><div id="prints"></div>
+<section><div class="row"><strong>年度趨勢</strong><select id="metric" aria-label="年度指標"></select><small>點選長條可切換年份 · 僅列完整年度</small></div><div class="scroll"><div id="bars"></div></div>
+<details open><summary>歷年數據與出處</summary><div class="scroll" id="table"></div></details>
+<footer>資料取自課堂提供的台積電桑基圖，涵蓋 2023–2025 年度合併財報。製程分類另列非晶圓收入，以總營收為分母。金額依原始仟元計算。</footer></section></main><div id="tip" hidden></div>
+<script>
+const D={"2023": {"source": "2023 年度合併財報（課堂範例內附數據）", "1180": 0, "4000": 2161735841.0, "5000": 986625213.0, "5900": 1175110628.0, "6000": 253833716.0, "6900": 921465606.0, "7900": 979171324.0, "7950": 141403807.0, "8200": 837767517.0, "9750": 32.34, "1100": 1465427753.0, "1170": 201313914.0, "130X": 250997088.0, "11XX": 2194032910.0, "1600": 3064474984.0, "1XXX": 5532371215.0, "21XX": 913583316.0, "25XX": 1135525052.0, "2XXX": 2049108368.0, "3300": 3158030792.0, "31XX": 3458913627.0, "36XX": 24349220.0, "3XXX": 3483262847.0, "AAAA": 1241967347.0, "BBBB": -906120596.0, "B02700": -949816825.0, "CCCC": -204894252.0, "DDDD": -8338829.0, "E00100": 1342814083.0, "E00200": 1465427753.0, "平台": [["高效能運算", 934768625.0], ["智慧型手機", 814914287.0], ["物聯網", 161916543.0], ["車用電子", 133654276.0], ["消費性電子", 46999803.0], ["其他平台", 69482307.0]], "地區": [["台灣", 149777343.0], ["美國", 1408841921.0], ["中國", 267154140.0], ["日本", 132072000.0], ["歐洲、中東及非洲", 117348237.0], ["其他地區", 86542200.0]], "產品": [["晶圓", 1882518080.0], ["其他產品及服務", 279217761.0]], "製程": [["3奈米", 108045275.0], ["5奈米", 629300387.0], ["7奈米", 357270697.0], ["16 奈米及以上", 787901721.0], ["其他產品及服務", 279217761.0]]}, "2024": {"source": "2024 年度合併財報（課堂範例內附數據）", "1180": 0, "4000": 2894307699.0, "5000": 1269954135.0, "5900": 1624353564.0, "6000": 301070315.0, "6900": 1322053050.0, "7900": 1405838635.0, "7950": 233406876.0, "8200": 1172431759.0, "9750": 45.25, "1100": 2127627043.0, "1170": 270683235.0, "130X": 287868810.0, "11XX": 3088352120.0, "1600": 3234980070.0, "1XXX": 6691938000.0, "21XX": 1264524964.0, "25XX": 1103837171.0, "2XXX": 2368362135.0, "3300": 3917252023.0, "31XX": 4288545167.0, "36XX": 35030698.0, "3XXX": 4323575865.0, "AAAA": 1826177068.0, "BBBB": -864842769.0, "B02700": -956006536.0, "CCCC": -346300910.0, "DDDD": 47165901.0, "E00100": 1465427753.0, "E00200": 2127627043.0, "平台": [["高效能運算", 1476890566.0], ["智慧型手機", 1005130484.0], ["物聯網", 165516214.0], ["車用電子", 139323096.0], ["消費性電子", 47960415.0], ["其他平台", 59486924.0]], "地區": [["台灣", 270413546.0], ["美國", 1992280443.0], ["中國", 331673315.0], ["日本", 144239882.0], ["歐洲、中東及非洲", 102760879.0], ["其他地區", 52939634.0]], "產品": [["晶圓", 2514461292.0], ["其他產品及服務", 379846407.0]], "製程": [["3奈米", 459530166.0], ["5奈米", 861318861.0], ["7奈米", 416790303.0], ["16 奈米及以上", 776821962.0], ["其他產品及服務", 379846407.0]]}, "2025": {"source": "2025 年度合併財報（課堂範例內附數據）", "1180": 0, "4000": 3809054272.0, "5000": 1527760293.0, "5900": 2281293979.0, "6000": 345649630.0, "6900": 1936091677.0, "7900": 2041662840.0, "7950": 326266060.0, "8200": 1715396780.0, "9750": 66.26, "1100": 2767856402.0, "1170": 279051553.0, "130X": 288109485.0, "11XX": 3817130817.0, "1600": 3691840916.0, "1XXX": 7933023878.0, "21XX": 1458019289.0, "25XX": 1014209306.0, "2XXX": 2472228595.0, "3300": 5103501560.0, "31XX": 5419595994.0, "36XX": 41199289.0, "3XXX": 5460795283.0, "AAAA": 2274975625.0, "BBBB": -1144393407.0, "B02700": -1272410529.0, "CCCC": -440344692.0, "DDDD": -50008167.0, "E00100": 2127627043.0, "E00200": 2767856402.0, "平台": [["高效能運算", 2192931014.0], ["智慧型手機", 1110816364.0], ["物聯網", 191046793.0], ["車用電子", 186666990.0], ["消費性電子", 47996476.0], ["其他平台", 79596635.0]], "地區": [["台灣", 299445782.0], ["美國", 2834692138.0], ["中國", 327502739.0], ["日本", 150427931.0], ["歐洲、中東及非洲", 126584061.0], ["其他地區", 70401621.0]], "產品": [["晶圓", 3272553470.0], ["其他產品及服務", 536500802.0]], "製程": [["3奈米", 794341375.0], ["5奈米", 1179907181.0], ["7奈米", 459258062.0], ["16 奈米及以上", 839046852.0], ["其他產品及服務", 536500802.0]]}}, years=Object.keys(D).sort(), annual=years.filter(x=>x.length===4),$=id=>document.getElementById(id), modes=['營收與獲利','現金來源與用途','資產與資金結構'], colors=['#3c6799','#21846f','#b76a31','#a64c5e','#7666a6','#687d91','#569fb2'],opts=a=>a.map(x=>'<option>'+x+'</option>').join(''),sum=a=>a.reduce((s,x)=>s+x,0),n=v=>v.toLocaleString('en-US'),amt=v=>$('unit').selectedIndex?n(v):(v/1e5).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=v=>(100*v).toFixed(2)+'%',period=y=>y.length===4?y+' 全年':y.slice(0,4)+' 前三季'
+let mode=0,y='2025',dim='平台',u
+const metrics=['營業收入','毛利率','營業利益率','合併淨利','基本 EPS','營業現金流','購置設備等支出','期末現金','總資產','負債比率','流動比率']
+function series(r){return [r[4000],r[5900]/r[4000],r[6900]/r[4000],r[8200],r[9750],r.AAAA,-r.B02700,r[1100],r['1XXX'],r['2XXX']/r['1XXX'],r['11XX']/r['21XX']]}
+function fmt(v,j){return [1,2,9,10].includes(j)?pct(v):j===4?v.toFixed(2)+' 元':amt(v)}
+function chart(m){
+const r=D[y],prev=D[(+y.slice(0,4)-1)+y.slice(4)],v=series(r),[rev,,,net,,opcf,,cash,A]=v,ca=r['11XX'],cl=r['21XX'],ar=r[1170]+r[1180],profit=r[6900],pre=r[7900],gp=r[5900],fx=r.DDDD,inv=r.BBBB,fin=r.CCCC
+let L=[],R=[],total,title,footer,msg,stats,links='',nodes='',scale,cap,labels='',base,head
+const text=(x,t,s,a='middle',size=16,w=600,c='#19364c')=>'<text x="'+x+'" y="'+t+'" text-anchor="'+a+'" fill="'+c+'" font-size="'+size+'" font-weight="'+w+'">'+s+'</text>'
+function node(x,t,name,val,c,pos='middle',off=0){
+let X=x+(pos==='end'?-12:pos==='start'?23:5),Y=t+(pos==='middle'?-34:val*scale/2-4)+off
+nodes+='<rect x="'+x+'" y="'+t+'" width="10" height="'+Math.max(val*scale,1)+'" fill="'+colors[c]+'"/>'+text(X,Y,name,pos,16)+text(X,Y+20,amt(val)+' · '+pct(val/base),pos,14,500,'#456073')
+return {x:x+10,t,name,val,in:0,out:0}}
+function flow(a,b,z){
+let x=a.x,X=b.x-10,h=z*scale,t=a.t+a.out,T=b.t+b.in,k=(x+X)/2
+a.out+=h;b.in+=h
+let info=a.name+' → '+b.name+'|'+n(z)+' 仟元 · '+pct(z/base)
+links+='<path tabindex="0" data-tip="'+info+'" fill="'+colors[b.color??a.color??0]+'" d="M'+[x,t]+' C'+[k,t,k,T,X,T]+' v'+h+' C'+[k,T+h,k,t+h,x,t+h]+' Z"/>'
+}
+function stack(rows,x,side,mid,send){
+let list=rows.filter(e=>e[1]>0),gap=Math.min(73,(506-total*scale)/Math.max(1,list.length-1)),t=300-(total*scale+gap*(list.length-1))/2
+for(let [name,z,c] of list){let o=node(x,t,name,z,c,side);o.color=c;if(send)flow(o,mid,z);else flow(mid,o,z);t+=z*scale+gap}}
+if(m===2){
+title='負債與權益如何支應資產？';stats=[8,9,['權益比率',pct(r['3XXX']/A)],10]
+L=[['保留盈餘',r[3300],1],['母公司其他淨權益',r['31XX']-r[3300],0],['非控制權益',r['36XX'],4],['流動負債',cl,2],['非流動負債',r['25XX'],3]]
+R=[['不動產、廠房及設備',r[1600],0],['其他非流動資產',A-ca-r[1600],5],['現金及約當現金',cash,1],['應收票據及帳款淨額',ar,6],['存貨',r['130X'],4],['其他流動資產合計',ca-cash-ar-r['130X'],5]]
+cap='資產總計';head=['權益與負債','資產總額','資產配置'];msg='每 100 元資產中，廠房設備等占 '+(100*r[1600]/A).toFixed(2)+' 元，現金占 '+(100*cash/A).toFixed(2)+' 元。流動資產高於流動負債 '+amt(ca-cl)+' '+u+'。'
+footer='比率以總資產為分母。母公司其他淨權益為歸屬母公司權益扣除保留盈餘。應收款含關係人帳款。圖示為資產負債表平衡關係，不代表資金逐筆流向。'
+}else if(m===1){
+title='現金從哪裡來，又用到哪裡？';stats=[5,6,['營業現金流減購置支出',amt(opcf+r.B02700)],7]
+L=[['期初現金',r.E00100,0],['營業活動淨流入',opcf,1]];R=[['期末現金',cash,1]]
+for(let [name,z,c] of [['投資活動',inv,2],['籌資活動',fin,4],['匯率影響',fx,5]])(z>0?L:R).push([name+(name==='匯率影響'?'':z>0?'淨流入':'淨流出'),Math.abs(z),c])
+cap='現金來源合計';head=['期初與淨流入','可用現金','期末與淨流出'];msg='本期現金淨'+(cash>=r.E00100?'增加 ':'減少 ')+amt(Math.abs(cash-r.E00100))+' '+u+'。營業現金流'+(opcf>=-r.B02700?'足以':'不足以')+'支應購置不動產、廠房及設備的現金支出。'
+footer='各活動以淨額列示，分母為期初現金加各正向淨額。購置支出已含於投資活動，不重複計入。'
+}else{
+stats=[0,1,2,['合併淨利率',pct(net/rev)],4];title='營業收入如何轉為合併'+(net<0?'淨損':'淨利')+'？'
+L=r[dim].map(([name,z],i)=>[name,z,[0,6,4,1,5,2][i]]).sort((a,b)=>b[1]-a[1]);msg='每 100 元營收，營業成本占 '+(100*r[5000]/rev).toFixed(2)+' 元，營業淨費損占 '+(100*r[6000]/rev).toFixed(2)+' 元，合併'+(net<0?'淨損 ':'淨利 ')+Math.abs(100*net/rev).toFixed(2)+' 元。'
+footer='營業淨費損為營業費用減其他營業收益及費損淨額。合併淨利含非控制權益。地區依客戶總部所在地劃分。'
+}
+total=sum(L.map(a=>a[1]));base=total;scale=(m===0?207:244)/total
+if(m!==0){
+if(sum(R.map(a=>a[1]))!==total)throw Error(y)
+let mid=node(650,300-total*scale/2,cap,total,0)
+stack(L,330,'end',mid,true);stack(R,970,'start',mid,false)
+head.forEach((l,i)=>labels+=text(330+i*320,25,l,'middle',15,600,'#607886'))
+}else{
+if(total!==rev)throw Error('營收')
+let z=node(396,155,'營業收入',rev,0);stack(L,222,'end',z,true)
+function add(a,x,t,name,val,c,pos='middle',f=val){let o=node(x,t,name,val,c,pos);o.color=c;flow(a,o,f);return o}
+let g=add(z,590,155,'營業毛利',gp,1);add(z,590,386,'營業成本',rev-gp,2,'start')
+let p=add(g,790,155,'營業利益',profit,1);add(g,790,386,'營業淨費損',gp-profit,2,'start')
+if(pre>0){
+let q=add(p,975,155,'稅前淨利',pre,1,'middle',Math.min(profit,pre))
+if(pre>profit){let o=node(875,327,'業外淨收益',pre-profit,4,'start');o.color=4;flow(o,q,pre-profit)}
+if(pre<profit)add(p,975,280,'業外淨損失',profit-pre,4,'start')
+add(q,1170,155,'合併淨利',net,1);add(q,1170,414,'所得稅費用',pre-net,3)
+}else{
+let loss=node(790,440,'合併淨損',-net,3,'start'),q=add(p,1090,217,'業外淨損失',profit-pre,4,'start',profit);flow(loss,q,-pre);add(loss,1090,390,'所得稅費用',pre-net,3,'start')
+footer+=' 虧損年以淨損補足費損差額，並非現金流入。'}
+}
+let date=m===2?y.slice(0,4)+(y.length>4?'.09.30':'.12.31'):period(y)
+return '<b>TSMC　 /　 '+date+'　 /　 '+modes[m]+'</b><h1>'+title+' <small style="font-size:14px">　新台幣'+u+'</small></h1><div id="stats">'+stats.map(j=>{let custom=Array.isArray(j),ratio=[1,2,9,10].includes(j),delta=prev?v[j]-series(prev)[j]:0;return '<div><small>'+(custom?j[0]:metrics[j])+'</small><strong>'+(custom?j[1]:fmt(v[j],j))+'</strong>'+(prev&&!custom?'<small>較上年同期 '+(delta>0?'+':'')+(ratio?(delta*100).toFixed(2)+' 個百分點':fmt(delta,j))+'</small>':'')+'</div>'}).join('')+'</div><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1310 580" font-family="Microsoft JhengHei, sans-serif"><title>台積電 '+date+title+'</title><rect width="100%" height="100%" fill="white"/><g fill-opacity=".37">'+links+'</g>'+nodes+labels+'</svg></div><div id="note">'+msg+'</div><footer>'+footer+'<br>來源　台積電 '+r.source+'　｜　<span class="hide">移入或點選流帶看仟元數據</span></footer>'
+}
+
+$('yr').innerHTML=years.slice().reverse().map(k=>'<option value="'+k+'">'+period(k)+'</option>').join('')
+$('metric').innerHTML=opts(metrics)
+function draw(){
+u=$('unit').value;$('yr').value=y
+$('tabs').innerHTML=modes.map((m,i)=>'<button class="'+(i===mode?'on':'')+'" onclick="mode='+i+';draw()">'+m+'</button>').join(' ')
+let r=D[y],choices=['平台','地區','產品','製程']
+$('dim').innerHTML=opts(choices);$('dim').hidden=mode!==0;$('dim').value=choices.includes(dim)?dim:choices[0]
+$('card').innerHTML=chart(mode)
+let j=$('metric').selectedIndex,max=Math.max(...annual.map(k=>Math.abs(series(D[k])[j])))
+$('bars').innerHTML=annual.map(k=>{let x=series(D[k])[j];return '<button class="'+(k===y?'sel':'')+'" title="'+fmt(x,j)+'" onclick="y=this.dataset.k;draw()" data-k="'+k+'"><i style="height:'+Math.abs(x)/max*95+'px;'+(x<0?'background:#ac4959':'')+'"></i>'+k+'</button>'}).join('')
+$('table').innerHTML='<table><tr><th>期間</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'<th>資料出處</th></tr>'+years.slice().reverse().map(k=>'<tr class="'+(k===y?'active':'')+'" data-y="'+k+'"><td>'+period(k)+'</td>'+series(D[k]).map((x,i)=>'<td>'+fmt(x,i)+'</td>').join('')+'<td>'+D[k].source+'</td></tr>').join('')+'</table>'
+}
+$('table').onclick=e=>{let t=e.target.closest('tr[data-y]');if(t){y=t.dataset.y;draw();scrollTo(0,0)}}
+$('yr').onchange=e=>{y=e.target.value;draw()};$('dim').onchange=e=>{dim=e.target.value;draw()};$('unit').onchange=$('metric').onchange=draw
+function tip(e){let q=$('tip'),t=e.target.dataset.tip;q.hidden=!t;if(t){q.textContent=t.replace('|','\n');q.style.left=Math.max(5,Math.min(innerWidth-q.offsetWidth-10,e.clientX+12))+'px';q.style.top=Math.min(innerHeight-q.offsetHeight-10,e.clientY+12)+'px'}}
+document.onpointermove=document.onclick=tip
+function download(s,type,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download='台積電_'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('save').onclick=()=>{let svg=document.querySelector('svg').cloneNode(true);svg.setAttribute('viewBox','0 -56 1310 675');svg.insertAdjacentHTML('afterbegin','<rect y="-56" width="1310" height="675" fill="white"/><text x="24" y="-19" font-size="22" fill="#18334b">台積電　'+y+'　'+modes[mode]+'　'+(mode?'':$('dim').value)+'　新台幣'+u+'</text><text x="24" y="607" fill="#42596c">'+D[y].source+'</text>');download(svg.outerHTML,'image/svg+xml',y+modes[mode]+'.svg')}
+$('csv').onclick=()=>download('\ufeff期間,'+metrics.join(',')+',資料來源\n'+years.map(k=>[period(k),...series(D[k]).map((x,i)=>[1,2,9,10].includes(i)?pct(x):i===4?x:x/1e5),D[k].source].join(',')).join('\n'),'text/csv','歷年指標_億元.csv')
+$('pdf').onclick=()=>{$('prints').innerHTML=[0,1,2].filter(i=>i!==mode).map(i=>'<article>'+chart(i)+'</article>').join('');window.print();$('prints').innerHTML=''}
+draw()
+</script></html>
