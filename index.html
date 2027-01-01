@@ -136,4 +136,5 @@ $('save').onclick=()=>{let svg=document.querySelector('#card svg').cloneNode(tru
 $('csv').onclick=()=>download('\ufeff期間,'+metrics.join(',')+',資料來源\n'+years.map(k=>[period(k),...series(D[k]).map((x,i)=>[1,2,9,10].includes(i)?pct(x):i===4?x:x/1e5),D[k].source].join(',')).join('\n'),'text/csv','歷年指標_億元.csv')
 $('pdf').onclick=()=>{$('prints').innerHTML=[0,1,2].filter(i=>i!==mode).map(i=>'<article>'+chart(i)+'</article>').join('');window.print();$('prints').innerHTML=''}
 draw()
-</script></html>
+</script><script>/* 嵌在〈枕著光飛翔〉展覽裡時，外部連結改開新分頁：GitHub 不允許被嵌入 */if(self!==top)document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^http/.test(a.href)&&a.host!==location.host&&!/\.zip$/.test(a.pathname)){a.target="_blank";a.rel="noopener"}},true)</script>
+</html>
